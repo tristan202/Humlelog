@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "Beer": {
+      "title": "Beer",
+      "description": "A tasted beer entry with metadata, barcode, 1-5 star rating, tasting breakdown, notes, and image URL owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user who logged the beer.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the beer.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "brewery": {
+          "type": "string",
+          "description": "Name of the brewery.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "style": {
+          "type": "string",
+          "description": "Beer style category.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "abv": {
+          "type": "number",
+          "description": "Alcohol by volume percentage (0 to 25) or null."
+        },
+        "ibu": {
+          "type": "number",
+          "description": "International Bitterness Units (0 to 120) or null."
+        },
+        "ebc": {
+          "type": "number",
+          "description": "European Brewery Convention color value (1 to 100)."
+        },
+        "country": {
+          "type": "string",
+          "description": "Country of origin.",
+          "maxLength": 60
+        },
+        "volumeMl": {
+          "type": "number",
+          "description": "Serving volume in milliliters (50 to 5000) or null."
+        },
+        "packaging": {
+          "type": "string",
+          "description": "Serving container type.",
+          "enum": ["Dåse", "Flaske", "Fad"],
+          "maxLength": 16
+        },
+        "barcode": {
+          "type": "string",
+          "description": "EAN or UPC barcode digits.",
+          "maxLength": 16,
+          "pattern": "^[0-9]*$"
+        },
+        "rating": {
+          "type": "number",
+          "description": "Overall star rating from 1.0 to 5.0."
+        },
+        "breakdown": {
+          "type": "object",
+          "description": "Five-axis tasting scores (aroma, taste, appearance, mouthfeel, aftertaste) each from 1 to 5."
+        },
+        "flavorTags": {
+          "type": "array",
+          "description": "Up to 12 concise flavor descriptors."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Personal tasting notes.",
+          "maxLength": 2000
+        },
+        "tastedAt": {
+          "type": "string",
+          "description": "Date tasted in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "location": {
+          "type": "string",
+          "description": "Location or bar where the beer was tasted.",
+          "maxLength": 120
+        },
+        "wouldBuyAgain": {
+          "type": "boolean",
+          "description": "Whether the user would drink or buy this beer again."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "HTTPS photo URL or local studio asset path (never base64 blobs).",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the beer entry was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the beer entry was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "brewery",
+        "style",
+        "ebc",
+        "country",
+        "packaging",
+        "barcode",
+        "rating",
+        "breakdown",
+        "flavorTags",
+        "notes",
+        "tastedAt",
+        "location",
+        "wouldBuyAgain",
+        "imageUrl",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/beers/{beerId}": {
+      "schema": {
+        "$ref": "#/entities/Beer"
+      },
+      "description": "User-owned beer tasting log entries with strict ownerId isolation and schema validation."
+    }
+  }
+}
